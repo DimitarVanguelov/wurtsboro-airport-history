@@ -691,3 +691,70 @@ Section intro.
     }
   }
 });
+
+test("homepage wraps each h2 era in a section for sticky headers while inner pages remain unwrapped", async (t) => {
+  const build = await buildFixture(t, {
+    contentFiles: {
+      "history.md": `---
+title: "Wurtsboro Airport History"
+---
+
+Intro paragraph before the first era.
+
+## Early Aviation
+
+### 1910 First Airplane
+
+First aviation note.
+
+## War Years
+
+### 1942
+
+Wartime note.
+`,
+      "sections/people/index.md": `---
+title: "People"
+draft: false
+---
+
+## Pilots
+
+Pilot notes.
+`,
+    },
+  });
+
+  assert.equal(
+    build.exitCode,
+    0,
+    `Expected build to succeed.\nstdout:\n${build.stdout}\nstderr:\n${build.stderr}`,
+  );
+
+  const homeHtml = await build.readHtml("index.html");
+  const eraMatches = [
+    ...homeHtml.matchAll(
+      /<section class="timeline-era">([\s\S]*?)<\/section>/g,
+    ),
+  ];
+  assert.equal(
+    eraMatches.length,
+    2,
+    `Expected 2 .timeline-era sections on homepage, found ${eraMatches.length}`,
+  );
+  assert.match(eraMatches[0][1], /<h2[^>]*>Early Aviation<\/h2>/);
+  assert.match(eraMatches[0][1], /1910 First Airplane/);
+  assert.match(eraMatches[0][1], /First aviation note\./);
+  assert.doesNotMatch(eraMatches[0][1], /War Years/);
+  assert.match(eraMatches[1][1], /<h2[^>]*>War Years<\/h2>/);
+  assert.match(eraMatches[1][1], /Wartime note\./);
+
+  // Intro paragraph stays outside any .timeline-era wrapper.
+  const introIdx = homeHtml.indexOf("Intro paragraph before the first era.");
+  const firstEraIdx = homeHtml.indexOf('<section class="timeline-era">');
+  assert.ok(introIdx !== -1 && introIdx < firstEraIdx);
+
+  // Inner section pages do not get .timeline-era wrappers.
+  const peopleHtml = await build.readHtml("people/index.html");
+  assert.doesNotMatch(peopleHtml, /class="timeline-era"/);
+});
