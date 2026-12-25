@@ -114,15 +114,15 @@ img {
   width: 2.85rem;
 }
 
-@media (min-width: 760px) {
+.site-brand:hover {
+  color: var(--brass-light);
+}
+
+@media (min-width: 900px) {
   .site-brand {
     padding-right: 1.5rem;
     border-right: 1px solid rgba(246, 241, 230, 0.24);
   }
-}
-
-.site-brand:hover {
-  color: var(--brass-light);
 }
 
 .site-brand-eyebrow {
