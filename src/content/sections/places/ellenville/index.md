@@ -1,6 +1,6 @@
 ---
 title: Ellenville
-draft: true
+draft: false
 photos:
   - image: /uploads/1937 Albatros over Ellenville.png
     caption: take off from Mongola Site
