@@ -3,4 +3,4 @@ title: "People"
 draft: false
 ---
 
-Sample section for pilots, instructors, mechanics, and volunteers.
+Pilots, mechanics, club founders, airport owners, and families who shaped Wurtsboro Airport. Individual biography pages will be added in a future update.

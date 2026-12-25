@@ -496,22 +496,43 @@ title: "Wurtsboro Airport History"
   );
 });
 
-test("repository sample content builds cleanly with nested routes, breadcrumbs, captions, and optimized images", async (t) => {
+test("repository draft site builds cleanly with imported timeline, year rail, hero collage, section tree, breadcrumbs, and optimized images", async (t) => {
   const build = await buildRepoSample(t);
   assert.equal(
     build.exitCode,
     0,
-    `Expected sample build to succeed.\nstdout:\n${build.stdout}\nstderr:\n${build.stderr}`,
+    `Expected repository build to succeed.\nstdout:\n${build.stdout}\nstderr:\n${build.stderr}`,
   );
 
-  for (const page of [
+  // All 14 top-level sections and representative level-2 subsections exist.
+  const expectedPages = [
     "index.html",
-    "aircraft/index.html",
-    "aircraft/gliders/index.html",
-    "aircraft/gliders/schweizer-2-33/index.html",
-    "people/index.html",
     "404.html",
-  ]) {
+    "places/index.html",
+    "places/wurtsboro/index.html",
+    "places/ellenville/index.html",
+    "gliders/index.html",
+    "gliders/1937-schweizer-sgu-1-7-the-cruller/index.html",
+    "gliders/schweizer-sgs-1-23/index.html",
+    "airplanes/index.html",
+    "airplanes/l-19-bird-dog/index.html",
+    "airplanes/stearman/index.html",
+    "people/index.html",
+    "winch-and-auto-tow/index.html",
+    "winch-and-auto-tow/winch-tow/index.html",
+    "history/index.html",
+    "history/john-wolbarst-collection/index.html",
+    "publications/index.html",
+    "infrastructure/index.html",
+    "events-and-meets/index.html",
+    "aerial-views-and-maps/index.html",
+    "aerial-views-and-maps/maps-and-sectionals/index.html",
+    "graphics-and-documents/index.html",
+    "contemporary/index.html",
+    "dh-canal-and-mine/index.html",
+    "accidents/index.html",
+  ];
+  for (const page of expectedPages) {
     assert.equal(
       await build.existsInDist(page),
       true,
@@ -519,23 +540,100 @@ test("repository sample content builds cleanly with nested routes, breadcrumbs, 
     );
   }
 
-  const homeHtml = await build.readHtml("index.html");
-  assert.match(homeHtml, /Wurtsboro Airport History/);
-  assert.match(homeHtml, /href="\/aircraft\/"/);
-  assert.match(homeHtml, /href="\/people\/"/);
-  assert.match(
-    homeHtml,
-    /<em>Placeholder caption: Wurtsboro airfield looking along the ridge \(sample image\)\.<\/em>/,
-  );
+  // Omitted/skipped folders must not generate routes.
+  for (const skipped of [
+    "filmscanner/index.html",
+    "credits/index.html",
+    "aircraft/index.html",
+    "gliders/leading-pictures/index.html",
+    "gliders/1935-cadet-utility/index.html",
+    "gliders/1935-kestrel/index.html",
+    "airplanes/de-havilland-dh-82a-tiger-moth/index.html",
+    "airplanes/aeronca/index.html",
+    "winch-and-auto-tow/bungee-cords/index.html",
+    "winch-and-auto-tow/airplane-tow/index.html",
+    "people/unknown-person/index.html",
+  ]) {
+    assert.equal(
+      await build.existsInDist(skipped),
+      false,
+      `Expected skipped folder not to emit route: ${skipped}`,
+    );
+  }
 
+  const homeHtml = await build.readHtml("index.html");
+  assert.match(homeHtml, /Wurtsboro Airport/);
+  assert.match(homeHtml, /Place and the People/);
+  assert.doesNotMatch(homeHtml, /willsboro/i);
+
+  // Concept 3 hero collage rendered.
+  assert.match(homeHtml, /class="hero-collage"/);
+  assert.match(homeHtml, /collage-anchor/);
+
+  // Compact top navbar and minimal footer (no preservation/contact band).
+  assert.match(homeHtml, /aria-label="Primary navigation"/);
+  assert.doesNotMatch(homeHtml, /Preserving the Record/i);
+  assert.doesNotMatch(homeHtml, /Share a Memory/i);
+
+  // Imported timeline content, normalized ordering (1757 before 1758), and fixed typo (2018 not 2108).
+  assert.match(homeHtml, /Before Europeans/);
+  assert.match(homeHtml, /Leni Lenape/);
+  assert.match(homeHtml, /1757 Fort Devens/);
+  assert.match(homeHtml, /1758/);
+  assert.ok(
+    homeHtml.indexOf("1757 Fort Devens") < homeHtml.indexOf('id="1758"'),
+    "Expected 1757 Fort Devens to appear before 1758",
+  );
+  assert.match(homeHtml, /2018/);
+  assert.doesNotMatch(homeHtml, /<h3[^>]*>\s*2108\s*<\/h3>/);
+
+  // Every year-rail anchor resolves to a matching heading id on the page.
+  const railNavMatch = homeHtml.match(
+    /<nav[^>]*aria-label="Timeline navigation"[^>]*>([\s\S]*?)<\/nav>/,
+  );
+  assert.ok(railNavMatch, "Expected timeline navigation rail on homepage");
+  const railAnchors = [...railNavMatch[1].matchAll(/href="#([^"]+)"/g)].map(
+    (m) => m[1],
+  );
+  assert.ok(railAnchors.length >= 20, "Expected populated timeline rail links");
+  for (const anchor of railAnchors) {
+    assert.ok(
+      homeHtml.includes(`id="${anchor}"`),
+      `Expected heading anchor id="${anchor}" to exist in index.html`,
+    );
+  }
+
+  // Homepage directory links to all 14 top-level sections.
+  for (const href of [
+    "/places/",
+    "/gliders/",
+    "/airplanes/",
+    "/people/",
+    "/winch-and-auto-tow/",
+    "/history/",
+    "/publications/",
+    "/infrastructure/",
+    "/events-and-meets/",
+    "/aerial-views-and-maps/",
+    "/graphics-and-documents/",
+    "/contemporary/",
+    "/dh-canal-and-mine/",
+    "/accidents/",
+  ]) {
+    assert.match(homeHtml, new RegExp(`href="${href}"`));
+  }
+
+  // Breadcrumbs on a level-2 subsection.
   const leafHtml = await build.readHtml(
-    "aircraft/gliders/schweizer-2-33/index.html",
+    "gliders/1937-schweizer-sgu-1-7-the-cruller/index.html",
   );
   assert.match(leafHtml, /href="\/"[^>]*>Home<\/a>/);
-  assert.match(leafHtml, /href="\/aircraft\/"[^>]*>Aircraft<\/a>/);
-  assert.match(leafHtml, /href="\/aircraft\/gliders\/"[^>]*>Gliders<\/a>/);
-  assert.match(leafHtml, /aria-current="page"[^>]*>Schweizer 2-33</);
-  assert.match(leafHtml, /<figcaption>.*Schweizer 2-33.*<\/figcaption>/);
+  assert.match(leafHtml, /href="\/gliders\/"[^>]*>Gliders<\/a>/);
+  assert.match(
+    leafHtml,
+    /aria-current="page"[^>]*>1937 Schweizer SGU 1-7 &quot;The Cruller&quot;<\/span>|aria-current="page"[^>]*>1937 Schweizer SGU 1-7 "The Cruller"<\/span>/,
+  );
+  assert.doesNotMatch(leafHtml, /willsboro/i);
 
   const distFiles = await build.listDistFiles();
   const optimizedAssets = distFiles.filter(

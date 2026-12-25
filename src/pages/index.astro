@@ -1,36 +1,193 @@
 ---
 import { getCollection, getEntry, render } from "astro:content";
+import type { ImageMetadata } from "astro";
+import ArchiveImage from "../components/ArchiveImage.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { buildSectionTree } from "../lib/sections.ts";
+import { normalizeUploadKey } from "../lib/uploads.ts";
 
 const historyEntry = await getEntry("history", "history");
 if (!historyEntry) {
   throw new Error("Missing main history document at src/content/history.md.");
 }
 
-const { Content } = await render(historyEntry);
+const { Content, headings } = await render(historyEntry);
 const sectionEntries = await getCollection("sections");
 const sectionTree = buildSectionTree(sectionEntries, {
   includeDrafts: !import.meta.env.PROD,
 });
+
+interface RailEra {
+  slug: string;
+  text: string;
+  items: { slug: string; text: string; shortLabel: string }[];
+}
+
+function toShortLabel(text: string): string {
+  const yearMatch = text.match(/^(1[6-9]\d\d|20\d\d)(?:[–-]\d{2,4})?s?/);
+  if (yearMatch) {
+    return yearMatch[0];
+  }
+  return text.length > 22 ? `${text.slice(0, 20).trim()}…` : text;
+}
+
+const railEras: RailEra[] = [];
+for (const heading of headings) {
+  if (heading.depth === 2) {
+    railEras.push({ slug: heading.slug, text: heading.text, items: [] });
+  } else if (heading.depth === 3) {
+    if (railEras.length === 0) {
+      railEras.push({ slug: "timeline", text: "Timeline", items: [] });
+    }
+    const currentEra = railEras[railEras.length - 1];
+    if (currentEra) {
+      currentEra.items.push({
+        slug: heading.slug,
+        text: heading.text,
+        shortLabel: toShortLabel(heading.text),
+      });
+    }
+  }
+}
+
+const availableUploadKeys = new Set(
+  Object.keys(
+    import.meta.glob<{ default: ImageMetadata }>(
+      "/src/assets/uploads/**/*.{jpg,jpeg,png,webp,gif,JPG,JPEG,PNG,WEBP,GIF}",
+    ),
+  ).map(normalizeUploadKey),
+);
+
+const heroPhotos = [
+  {
+    src: "/uploads/timeline-34.jpg",
+    alt: "Very early aerial view of Wurtsboro Airport showing two grass runways.",
+    caption: "Early aerial view, grass runways",
+    slot: "anchor",
+  },
+  {
+    src: "/uploads/timeline-40.jpg",
+    alt: "Don Lawrence's gull-wing sailplane soaring over the ridge.",
+    caption: "Laurence Sailplane, 1939",
+    slot: "top-left",
+  },
+  {
+    src: "/uploads/timeline-41.jpg",
+    alt: "Vintage 1939 sailplane photographed at Wurtsboro Airport.",
+    caption: "Ridge soaring, 1939",
+    slot: "lower-left",
+  },
+  {
+    src: "/uploads/timeline-43.jpg",
+    alt: "Wide archival photograph of Wurtsboro Airport operations in 1939.",
+    caption: "Airfield line, 1939",
+    slot: "bottom-right",
+  },
+].filter((photo) => availableUploadKeys.has(normalizeUploadKey(photo.src)));
 ---
 
 <BaseLayout title={historyEntry.data.title}>
-  <article class="prose">
-    <h1>{historyEntry.data.title}</h1>
-    <Content />
-  </article>
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">A Century in Flight · Wurtsboro, New York</p>
+        <h1 class="hero-title">Wurtsboro Airport</h1>
+        <p class="hero-subtitle">Place and the People</p>
+        <p class="hero-lead">
+          Preserving the memories, photographs, press clippings, and stories of
+          the pilots, builders, and friends whose lives became intertwined with
+          Wurtsboro Airport along the Shawangunk Ridge.
+        </p>
+        <div class="hero-actions">
+          <a class="hero-cta" href="#timeline">Explore the Timeline</a>
+          <a class="hero-secondary" href="#archive-directory"
+            >Browse Archives</a
+          >
+        </div>
+      </div>
+
+      {heroPhotos.length > 0 && (
+        <div class="hero-collage">
+          {heroPhotos.map((photo) => (
+            <figure class={`collage-card collage-${photo.slot}`}>
+              <ArchiveImage src={photo.src} alt={photo.alt} />
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section
+    id="timeline"
+    class="timeline-section"
+    aria-label="Wurtsboro Airport Timeline"
+  >
+    <div class="timeline-map-bg" aria-hidden="true" />
+    <div class="timeline-shell">
+      {railEras.length > 0 && (
+        <nav class="timeline-rail" aria-label="Timeline navigation">
+          <p class="rail-heading">Chronology</p>
+          <ol class="rail-eras">
+            {railEras.map((era) => (
+              <li class="rail-era">
+                <a class="rail-era-link" href={`#${era.slug}`}>
+                  {era.text}
+                </a>
+                {era.items.length > 0 && (
+                  <ul class="rail-years">
+                    {era.items.map((item) => (
+                      <li>
+                        <a href={`#${item.slug}`} title={item.text}>
+                          {item.shortLabel}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+
+      <article class="prose timeline-prose">
+        <div class="timeline-intro-rule">
+          <span class="timeline-badge">Draft Timeline</span>
+          <h2>Wurtsboro Airport Timeline</h2>
+        </div>
+        <Content />
+      </article>
+    </div>
+  </section>
 
   {sectionTree.topLevel.length > 0 && (
-    <nav class="section-links" aria-label="Archive Sections">
-      <h2>Archive Sections</h2>
-      <ul>
-        {sectionTree.topLevel.map((section) => (
-          <li>
-            <a href={section.href}>{section.title}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <section
+      id="archive-directory"
+      class="directory-section"
+      aria-label="Archive Sections"
+    >
+      <div class="directory-inner">
+        <p class="directory-eyebrow">Collections</p>
+        <h2 class="directory-title">Archive Directory</h2>
+        <p class="directory-lead">
+          Explore the draft archive structure organized by places, aircraft,
+          people, launch methods, and historical collections.
+        </p>
+        <ul class="directory-grid">
+          {sectionTree.topLevel.map((section) => (
+            <li>
+              <a class="directory-card" href={section.href}>
+                <span class="directory-card-title">{section.title}</span>
+                <span class="directory-card-arrow" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   )}
 </BaseLayout>
