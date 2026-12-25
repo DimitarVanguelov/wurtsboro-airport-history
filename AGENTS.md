@@ -2,7 +2,7 @@
 
 ### Issue tracker
 
-GitHub Issues via the `gh` CLI (`DimitarVanguelov/wurstsboro-airport-history`). See `docs/agents/issue-tracker.md`.
+GitHub Issues via the `gh` CLI (`DimitarVanguelov/wurtsboro-airport-history`). See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
