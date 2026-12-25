@@ -1,0 +1,58 @@
+media:
+  input: src/assets/uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, webp, gif]
+  maxsize: 4MB
+
+content:
+  - name: history
+    label: Main History
+    type: file
+    path: src/content/history.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: body
+        label: History Narrative
+        type: rich-text
+        description: "To caption an inline photo, add an italicized line directly beneath the image."
+
+  - name: sections
+    label: Sections
+    type: collection
+    path: src/content/sections
+    subfolders: true
+    filename: "{primary}/index.md"
+    view:
+      layout: tree
+      node:
+        filename: index.md
+        hideDirs: nodes
+      primary: title
+      fields: [title, draft]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: draft
+        label: Draft (hide from live site and hide subsections)
+        type: boolean
+        default: false
+      - name: body
+        label: Intro Text
+        type: rich-text
+      - name: photos
+        label: Photo Gallery
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+          - name: caption
+            label: Caption
+            type: string

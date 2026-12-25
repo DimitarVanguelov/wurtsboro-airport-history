@@ -1,0 +1,138 @@
+:root {
+  color-scheme: light;
+  --max-width: 48rem;
+  --text: #1c1917;
+  --muted: #57534e;
+  --border: #d6d3d1;
+  --surface: #fafaf9;
+  --link: #1d4ed8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65;
+  color: var(--text);
+  background: #fff;
+}
+
+a {
+  color: var(--link);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.site-header,
+.site-main,
+.site-footer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.site-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-main {
+  padding-top: 1.75rem;
+  padding-bottom: 3rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.prose p > img {
+  margin: 1.5rem 0 0.25rem;
+}
+
+.prose p:has(> img) {
+  margin-bottom: 0.25rem;
+}
+
+/* Inline photo followed by italic caption on next line (same paragraph) */
+.prose p > img + em,
+.prose p > img + br + em {
+  display: block;
+  margin-top: 0.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.925rem;
+  color: var(--muted);
+}
+
+/* Inline photo followed by italic caption as next paragraph */
+.prose p:has(> img) + p:has(> em:only-child) {
+  margin-top: 0.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.925rem;
+  color: var(--muted);
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.5rem;
+  color: var(--border);
+}
+
+.section-links ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-left: 1.25rem;
+}
+
+.gallery {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1.75rem;
+}
+
+.gallery figure {
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.gallery figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.925rem;
+  font-style: italic;
+  color: var(--muted);
+}

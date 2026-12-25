@@ -1,0 +1,80 @@
+---
+import { getCollection, render } from "astro:content";
+import ArchiveImage from "../components/ArchiveImage.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { buildSectionTree, type SectionNode } from "../lib/sections.ts";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("sections");
+  const tree = buildSectionTree(entries, {
+    includeDrafts: !import.meta.env.PROD,
+  });
+
+  return tree.nodes.map((node) => ({
+    params: { slug: node.slug },
+    props: { node },
+  }));
+}
+
+interface Props {
+  node: SectionNode;
+}
+
+const { node } = Astro.props;
+const hasBody = !node.isSynthesized && Boolean(node.entry.body?.trim());
+const rendered =
+  !node.isSynthesized && hasBody ? await render(node.entry) : null;
+const Content = rendered?.Content;
+const photos = node.isSynthesized ? [] : node.entry.data.photos;
+---
+
+<BaseLayout title={`${node.title} — Wurtsboro Airport History`}>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      {node.breadcrumbs.map((crumb, index) => {
+        const isCurrent = index === node.breadcrumbs.length - 1;
+        return (
+          <li>
+            {isCurrent ? (
+              <span aria-current="page">{crumb.label}</span>
+            ) : (
+              <a href={crumb.href}>{crumb.label}</a>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  </nav>
+
+  <article class="prose">
+    <h1>{node.title}</h1>
+    {Content && <Content />}
+  </article>
+
+  {node.children.length > 0 && (
+    <nav class="section-links" aria-label="Subsections">
+      <h2>Subsections</h2>
+      <ul>
+        {node.children.map((child) => (
+          <li>
+            <a href={child.href}>{child.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+
+  {photos.length > 0 && (
+    <section class="gallery" aria-label="Photo gallery">
+      {photos.map((photo, index) => (
+        <figure>
+          <ArchiveImage
+            src={photo.image}
+            alt={photo.caption || `${node.title} photo ${index + 1}`}
+          />
+          {photo.caption && <figcaption>{photo.caption}</figcaption>}
+        </figure>
+      ))}
+    </section>
+  )}
+</BaseLayout>

@@ -1,0 +1,66 @@
+---
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { isRemoteHttpsUrl, normalizeUploadKey } from "../lib/uploads.ts";
+
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+}
+
+const { src, alt, class: className } = Astro.props;
+
+const uploadModules = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/uploads/**/*.{jpg,jpeg,png,webp,gif,JPG,JPEG,PNG,WEBP,GIF}",
+);
+
+const normalizedUploads = new Map<
+  string,
+  () => Promise<{ default: ImageMetadata }>
+>();
+for (const [key, loader] of Object.entries(uploadModules)) {
+  normalizedUploads.set(normalizeUploadKey(key), loader);
+}
+
+const remote = isRemoteHttpsUrl(src);
+let localImage: ImageMetadata | undefined;
+let widths: number[] = [];
+
+if (!remote) {
+  const normalizedKey = normalizeUploadKey(src);
+  const loader = normalizedUploads.get(normalizedKey);
+  if (!loader) {
+    throw new Error(
+      `Missing local upload image: "${src}". Ensure the file exists under src/assets/uploads/.`,
+    );
+  }
+  const mod = await loader();
+  localImage = mod.default;
+  const candidateWidths = [480, 960, 1440].filter(
+    (width) => localImage && width < localImage.width,
+  );
+  widths = [...new Set([...candidateWidths, localImage.width])];
+}
+---
+
+{remote ? (
+  <img
+    src={src}
+    alt={alt}
+    loading="lazy"
+    decoding="async"
+    {...(className ? { class: className } : {})}
+  />
+) : localImage ? (
+  <Picture
+    src={localImage}
+    formats={["avif", "webp"]}
+    widths={widths}
+    sizes="(max-width: 720px) 100vw, 960px"
+    alt={alt}
+    loading="lazy"
+    decoding="async"
+    {...(className ? { class: className } : {})}
+  />
+) : null}

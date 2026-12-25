@@ -1,0 +1,36 @@
+---
+import { getCollection, getEntry, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { buildSectionTree } from "../lib/sections.ts";
+
+const historyEntry = await getEntry("history", "history");
+if (!historyEntry) {
+  throw new Error("Missing main history document at src/content/history.md.");
+}
+
+const { Content } = await render(historyEntry);
+const sectionEntries = await getCollection("sections");
+const sectionTree = buildSectionTree(sectionEntries, {
+  includeDrafts: !import.meta.env.PROD,
+});
+---
+
+<BaseLayout title={historyEntry.data.title}>
+  <article class="prose">
+    <h1>{historyEntry.data.title}</h1>
+    <Content />
+  </article>
+
+  {sectionTree.topLevel.length > 0 && (
+    <nav class="section-links" aria-label="Archive Sections">
+      <h2>Archive Sections</h2>
+      <ul>
+        {sectionTree.topLevel.map((section) => (
+          <li>
+            <a href={section.href}>{section.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+</BaseLayout>
