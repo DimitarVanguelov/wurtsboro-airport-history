@@ -27,7 +27,8 @@
 
   --content-width: 74rem;
   --reading-width: 46rem;
-  --header-offset: 6.6rem;
+  /* Matches .site-header height: 2-row wrapped nav (< 480px), 1-row wrapped nav (480–899px), single row (>= 900px). */
+  --header-offset: 9.3rem;
   /* Swap this variable later to drop in a real scanned sectional map. */
   --timeline-map-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640' fill='none'%3E%3Cg stroke='%2314243a' stroke-width='0.9' opacity='0.28'%3E%3Cpath d='M-40 90 C 80 40, 170 150, 290 100 S 490 20, 680 110'/%3E%3Cpath d='M-40 155 C 95 95, 190 215, 320 155 S 520 75, 680 175'/%3E%3Cpath d='M-40 230 C 110 170, 220 295, 355 225 S 545 145, 680 245'/%3E%3Cpath d='M-40 315 C 125 260, 250 385, 390 305 S 565 225, 680 325'/%3E%3Cpath d='M-40 410 C 140 365, 270 480, 420 395 S 585 315, 680 420'/%3E%3Cpath d='M-40 510 C 155 470, 290 570, 440 495 S 595 420, 680 515'/%3E%3Cpath d='M-40 595 C 145 555, 295 630, 455 575 S 600 520, 680 600'/%3E%3Cellipse cx='190' cy='180' rx='95' ry='48' transform='rotate(-14 190 180)'/%3E%3Cellipse cx='190' cy='180' rx='56' ry='26' transform='rotate(-14 190 180)'/%3E%3Cellipse cx='485' cy='435' rx='118' ry='58' transform='rotate(-22 485 435)'/%3E%3Cellipse cx='485' cy='435' rx='72' ry='34' transform='rotate(-22 485 435)'/%3E%3C/g%3E%3Cg stroke='%23b08d45' stroke-width='0.6' stroke-dasharray='5 7' opacity='0.3'%3E%3Cline x1='0' y1='320' x2='640' y2='320'/%3E%3Cline x1='320' y1='0' x2='320' y2='640'/%3E%3Ccircle cx='320' cy='320' r='160'/%3E%3C/g%3E%3C/svg%3E");
 }
@@ -119,9 +120,15 @@ img {
   color: var(--brass-light);
 }
 
+@media (min-width: 480px) {
+  :root {
+    --header-offset: 7.05rem;
+  }
+}
+
 @media (min-width: 900px) {
   :root {
-    --header-offset: 4rem;
+    --header-offset: 4.15rem;
   }
 
   .site-brand {
@@ -626,7 +633,7 @@ img {
   letter-spacing: 0.05em;
   color: var(--navy);
   line-height: 1.15;
-  scroll-margin-top: 5.25rem;
+  scroll-margin-top: calc(var(--header-offset) + 0.5rem);
 }
 
 .prose h1 {
@@ -679,7 +686,13 @@ img {
 }
 
 .timeline-era h3 {
-  scroll-margin-top: calc(var(--header-offset) + 3.25rem);
+  scroll-margin-top: calc(var(--header-offset) + 4.75rem);
+}
+
+@media (min-width: 640px) {
+  .timeline-era h3 {
+    scroll-margin-top: calc(var(--header-offset) + 3.25rem);
+  }
 }
 
 .prose p {
