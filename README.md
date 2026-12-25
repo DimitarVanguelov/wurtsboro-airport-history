@@ -23,12 +23,11 @@ Tests run end-to-end against the real Astro static build via `node:test` (`tests
 
 ## Content & Ownership Boundary
 
-Editor-owned content and media live in two plain, exportable directories that are excluded from code formatters:
-
-- `src/content/` — plain Markdown documents (`history.md` and nested `sections/**/index.md`)
-- `src/assets/uploads/` — uploaded photos (`.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, up to 4 MB per file)
-
-The site code, schemas, build configuration, and Cloudflare setup live outside those folders.
+- **Ownership:** Code, architecture, and infrastructure are owned by the developer; visual design is jointly owned; all content (Markdown + images) is owned by the editor.
+- **Editor-owned directories** (excluded from code formatters):
+  - `src/content/` — plain Markdown documents (`history.md` and nested `sections/**/index.md`)
+  - `src/assets/uploads/` — uploaded photos (`.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, up to 4 MB per file)
+- **Export / handoff:** To export the entire archive without any proprietary tooling, copy `src/content/` and `src/assets/uploads/` (or download a repository archive from GitHub). All prose is standard Markdown with YAML frontmatter and all photos are standard image files.
 
 ## Media Guardrails & External Storage Path
 

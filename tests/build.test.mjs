@@ -546,3 +546,59 @@ test("repository sample content builds cleanly with nested routes, breadcrumbs, 
     "Expected optimized WebP/AVIF assets under dist/_astro/",
   );
 });
+
+test("case-mismatched upload extensions resolve cleanly in inline Markdown and galleries", async (t) => {
+  const airfieldJpg = await createTinyImageBuffer("jpeg", {
+    r: 100,
+    g: 120,
+    b: 140,
+  });
+
+  const build = await buildFixture(t, {
+    contentFiles: {
+      "history.md": `---
+title: "Case Mismatch Test"
+---
+
+![Inline mismatch](/uploads/Field%20Photo.jpg)
+`,
+      "sections/photos/index.md": `---
+title: "Photos"
+draft: false
+photos:
+  - image: "/uploads/Field Photo.jpg"
+    caption: "Gallery mismatch"
+---
+
+Section intro.
+`,
+    },
+    uploads: {
+      "Field Photo.JPG": airfieldJpg,
+    },
+  });
+
+  assert.equal(
+    build.exitCode,
+    0,
+    `Expected build to succeed.\nstdout:\n${build.stdout}\nstderr:\n${build.stderr}`,
+  );
+
+  for (const page of ["index.html", "photos/index.html"]) {
+    const html = await build.readHtml(page);
+    const astroImages = extractAstroImagePaths(html).filter((p) =>
+      /\.(webp|avif)$/i.test(p),
+    );
+    assert.ok(
+      astroImages.length > 0,
+      `Expected optimized webp/avif image in ${page}`,
+    );
+    for (const imgPath of astroImages) {
+      assert.equal(
+        await build.existsInDist(imgPath),
+        true,
+        `Expected emitted asset in dist/: ${imgPath}`,
+      );
+    }
+  }
+});

@@ -2,7 +2,7 @@ export function isRemoteHttpsUrl(src: string): boolean {
   return src.startsWith("https://");
 }
 
-function safeDecodeURIComponent(value: string): string {
+export function safeDecodeURIComponent(value: string): string {
   try {
     return decodeURIComponent(value);
   } catch {

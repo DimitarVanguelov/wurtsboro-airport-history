@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { RemarkPlugin } from "@astrojs/markdown-remark";
+import { safeDecodeURIComponent } from "./uploads.ts";
 
 const UPLOADS_PREFIX = "/uploads/";
 const CONTENT_SEGMENT = `${path.sep}src${path.sep}content${path.sep}`;
@@ -30,14 +31,6 @@ function resolveUploadsDir(filePath: string, cwd?: string): string {
     return path.join(projectRoot, "src", "assets", "uploads");
   }
   return path.resolve(cwd ?? process.cwd(), "src", "assets", "uploads");
-}
-
-function safeDecodeURIComponent(value: string): string {
-  try {
-    return decodeURIComponent(value);
-  } catch {
-    return value;
-  }
 }
 
 function resolveUploadFileOnDisk(
