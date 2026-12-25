@@ -505,32 +505,36 @@ test("repository draft site builds cleanly with imported timeline, year rail, he
   );
 
   // All 14 top-level sections and representative level-2 subsections exist.
+  const topLevelSlugs = [
+    "places",
+    "gliders",
+    "airplanes",
+    "people",
+    "winch-and-auto-tow",
+    "history",
+    "publications",
+    "infrastructure",
+    "events-and-meets",
+    "aerial-views-and-maps",
+    "graphics-and-documents",
+    "contemporary",
+    "dh-canal-and-mine",
+    "accidents",
+  ];
   const expectedPages = [
     "index.html",
     "404.html",
-    "places/index.html",
+    ...topLevelSlugs.map((slug) => `${slug}/index.html`),
     "places/wurtsboro/index.html",
     "places/ellenville/index.html",
-    "gliders/index.html",
     "gliders/1937-schweizer-sgu-1-7-the-cruller/index.html",
     "gliders/schweizer-sgs-1-23/index.html",
-    "airplanes/index.html",
     "airplanes/l-19-bird-dog/index.html",
     "airplanes/stearman/index.html",
-    "people/index.html",
-    "winch-and-auto-tow/index.html",
     "winch-and-auto-tow/winch-tow/index.html",
-    "history/index.html",
     "history/john-wolbarst-collection/index.html",
-    "publications/index.html",
-    "infrastructure/index.html",
-    "events-and-meets/index.html",
-    "aerial-views-and-maps/index.html",
+    "aerial-views-and-maps/aerial-pictures/index.html",
     "aerial-views-and-maps/maps-and-sectionals/index.html",
-    "graphics-and-documents/index.html",
-    "contemporary/index.html",
-    "dh-canal-and-mine/index.html",
-    "accidents/index.html",
   ];
   for (const page of expectedPages) {
     assert.equal(
@@ -604,23 +608,8 @@ test("repository draft site builds cleanly with imported timeline, year rail, he
   }
 
   // Homepage directory links to all 14 top-level sections.
-  for (const href of [
-    "/places/",
-    "/gliders/",
-    "/airplanes/",
-    "/people/",
-    "/winch-and-auto-tow/",
-    "/history/",
-    "/publications/",
-    "/infrastructure/",
-    "/events-and-meets/",
-    "/aerial-views-and-maps/",
-    "/graphics-and-documents/",
-    "/contemporary/",
-    "/dh-canal-and-mine/",
-    "/accidents/",
-  ]) {
-    assert.match(homeHtml, new RegExp(`href="${href}"`));
+  for (const slug of topLevelSlugs) {
+    assert.match(homeHtml, new RegExp(`href="/${slug}/"`));
   }
 
   // Breadcrumbs on a level-2 subsection.

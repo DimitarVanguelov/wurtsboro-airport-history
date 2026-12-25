@@ -96,7 +96,7 @@ It safe to say that Lee Helm (the creator of Wurtsboro Airport, pictured below) 
 
 ![Archival photograph from Wurtsboro Airport history](/uploads/timeline-09.jpg)
 
-### 1927
+**1927**
 
 in the early 1920s nobody thought of Helms Farm as an airport. Initially it was just one of the places the local Barnstormers spotted and in 1927 occasionally landed.
 

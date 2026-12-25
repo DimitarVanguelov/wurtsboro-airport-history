@@ -68,7 +68,7 @@ const heroPhotos = [
   {
     src: "/uploads/timeline-40.jpg",
     alt: "Don Lawrence's gull-wing sailplane soaring over the ridge.",
-    caption: "Laurence Sailplane, 1939",
+    caption: "Lawrence Sailplane, 1939",
     slot: "top-left",
   },
   {
@@ -83,6 +83,7 @@ const heroPhotos = [
     caption: "Airfield line, 1939",
     slot: "bottom-right",
   },
+  // Filter against present uploads so isolated buildFixture tests without real assets still build.
 ].filter((photo) => availableUploadKeys.has(normalizeUploadKey(photo.src)));
 ---
 
@@ -100,9 +101,6 @@ const heroPhotos = [
         </p>
         <div class="hero-actions">
           <a class="hero-cta" href="#timeline">Explore the Timeline</a>
-          <a class="hero-secondary" href="#archive-directory"
-            >Browse Archives</a
-          >
         </div>
       </div>
 
