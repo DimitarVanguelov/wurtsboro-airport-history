@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import GliderMark from "../components/GliderMark.astro";
 
 interface Props {
   title: string;
@@ -48,8 +49,11 @@ const navLinks = [
     <header class="site-header">
       <div class="site-header-inner">
         <a class="site-brand" href="/">
-          <span class="site-brand-eyebrow">Est. 1929 · Sullivan County</span>
-          <span class="site-brand-name">Wurtsboro Airport History</span>
+          <GliderMark class="site-brand-mark" />
+          <span class="site-brand-text">
+            <span class="site-brand-eyebrow">Est. 1929 · Sullivan County</span>
+            <span class="site-brand-name">Wurtsboro Airport History</span>
+          </span>
         </a>
         <nav class="site-nav" aria-label="Primary navigation">
           <ul>
@@ -72,7 +76,10 @@ const navLinks = [
     </main>
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <p class="footer-title">Wurtsboro Airport Historical Archive</p>
+        <div class="footer-brand">
+          <GliderMark class="footer-mark" />
+          <p class="footer-title">Wurtsboro Airport Historical Archive</p>
+        </div>
         <p class="footer-note">Draft archive scaffold · Wurtsboro, New York</p>
       </div>
     </footer>

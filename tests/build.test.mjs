@@ -574,8 +574,10 @@ test("repository draft site builds cleanly with imported timeline, year rail, he
   assert.match(homeHtml, /class="hero-collage"/);
   assert.match(homeHtml, /collage-anchor/);
 
-  // Compact top navbar and minimal footer (no preservation/contact band).
+  // Compact top navbar with glider mark, and minimal footer with glider mark (no preservation/contact band).
   assert.match(homeHtml, /aria-label="Primary navigation"/);
+  assert.match(homeHtml, /class="glider-mark site-brand-mark"/);
+  assert.match(homeHtml, /class="glider-mark footer-mark"/);
   assert.doesNotMatch(homeHtml, /Preserving the Record/i);
   assert.doesNotMatch(homeHtml, /Share a Memory/i);
 
