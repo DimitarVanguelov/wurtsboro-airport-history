@@ -524,6 +524,9 @@ test("repository draft site builds cleanly with imported timeline, year rail, he
   const expectedPages = [
     "index.html",
     "404.html",
+    "links/index.html",
+    "credits/index.html",
+    "about/index.html",
     ...topLevelSlugs.map((slug) => `${slug}/index.html`),
     "places/wurtsboro/index.html",
     "places/ellenville/index.html",
@@ -547,7 +550,6 @@ test("repository draft site builds cleanly with imported timeline, year rail, he
   // Omitted/skipped folders must not generate routes.
   for (const skipped of [
     "filmscanner/index.html",
-    "credits/index.html",
     "aircraft/index.html",
     "gliders/leading-pictures/index.html",
     "gliders/1935-cadet-utility/index.html",
@@ -576,6 +578,21 @@ test("repository draft site builds cleanly with imported timeline, year rail, he
 
   // Compact top navbar with glider mark, and minimal footer with glider mark (no preservation/contact band).
   assert.match(homeHtml, /aria-label="Primary navigation"/);
+  const primaryNavMatch = homeHtml.match(
+    /<nav[^>]*aria-label="Primary navigation"[^>]*>([\s\S]*?)<\/nav>/,
+  );
+  assert.ok(primaryNavMatch, "Expected primary navigation on homepage");
+  const primaryNavLabels = [
+    ...primaryNavMatch[1].matchAll(/<a[^>]*>([^<]+)<\/a>/g),
+  ].map((m) => m[1].trim());
+  assert.deepEqual(primaryNavLabels, [
+    "Home",
+    "Timeline",
+    "Archives",
+    "Links",
+    "Credits",
+    "About",
+  ]);
   assert.match(homeHtml, /class="glider-mark site-brand-mark"/);
   assert.match(homeHtml, /class="glider-mark footer-mark"/);
   assert.doesNotMatch(homeHtml, /Preserving the Record/i);

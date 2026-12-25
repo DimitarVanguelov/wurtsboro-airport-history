@@ -19,6 +19,45 @@ content:
         type: rich-text
         description: "To caption an inline photo, add an italicized line directly beneath the image."
 
+  - name: links
+    label: Links Page
+    type: file
+    path: src/content/pages/links.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: body
+        label: Links Content
+        type: rich-text
+
+  - name: credits
+    label: Credits Page
+    type: file
+    path: src/content/pages/credits.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: body
+        label: Credits & Acknowledgements
+        type: rich-text
+
+  - name: about
+    label: About Page
+    type: file
+    path: src/content/pages/about.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: body
+        label: About / Bio
+        type: rich-text
+
   - name: sections
     label: Sections
     type: collection

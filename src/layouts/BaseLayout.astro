@@ -12,23 +12,22 @@ const pathname = Astro.url.pathname;
 const navLinks = [
   { label: "Home", href: "/", match: (p: string) => p === "/" },
   { label: "Timeline", href: "/#timeline", match: () => false },
-  {
-    label: "Aircraft",
-    href: "/gliders/",
-    match: (p: string) =>
-      p.startsWith("/gliders/") || p.startsWith("/airplanes/"),
-  },
-  {
-    label: "People",
-    href: "/people/",
-    match: (p: string) => p.startsWith("/people/"),
-  },
-  {
-    label: "Places",
-    href: "/places/",
-    match: (p: string) => p.startsWith("/places/"),
-  },
   { label: "Archives", href: "/#archive-directory", match: () => false },
+  {
+    label: "Links",
+    href: "/links/",
+    match: (p: string) => p.startsWith("/links/"),
+  },
+  {
+    label: "Credits",
+    href: "/credits/",
+    match: (p: string) => p.startsWith("/credits/"),
+  },
+  {
+    label: "About",
+    href: "/about/",
+    match: (p: string) => p.startsWith("/about/"),
+  },
 ];
 ---
 

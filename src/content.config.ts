@@ -29,4 +29,11 @@ const sections = defineCollection({
   }),
 });
 
-export const collections = { history, sections };
+const pages = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/pages" }),
+  schema: z.object({
+    title: z.string().trim().min(1),
+  }),
+});
+
+export const collections = { history, pages, sections };
