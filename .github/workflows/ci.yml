@@ -35,7 +35,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Run prek hooks
-        uses: j178/prek-action@v3
+        uses: j178/prek-action@v3.1.3
         with:
           extra-args: --all-files --skip no-commit-to-branch,biome-check,astro-check
 
