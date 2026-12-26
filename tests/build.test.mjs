@@ -586,7 +586,6 @@ test("repository draft site builds cleanly with imported timeline, year rail, he
     ...primaryNavMatch[1].matchAll(/<a[^>]*>([^<]+)<\/a>/g),
   ].map((m) => m[1].trim());
   assert.deepEqual(primaryNavLabels, [
-    "Home",
     "Timeline",
     "Archives",
     "Links",

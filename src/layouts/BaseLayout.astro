@@ -17,7 +17,6 @@ const { title } = Astro.props;
 const pathname = Astro.url.pathname;
 
 const navLinks = [
-  { label: "Home", href: "/", match: (p: string) => p === "/" },
   { label: "Timeline", href: "/#timeline", match: () => false },
   { label: "Archives", href: "/#archive-directory", match: () => false },
   {
