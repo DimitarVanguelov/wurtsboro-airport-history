@@ -631,6 +631,25 @@ test("repository draft site builds cleanly with imported timeline, year rail, he
     assert.match(homeHtml, new RegExp(`href="/${slug}/"`));
   }
 
+  // Self-hosted fonts: no external Google Fonts links, and local font assets emitted.
+  assert.doesNotMatch(homeHtml, /fonts\.googleapis\.com/i);
+  assert.doesNotMatch(homeHtml, /fonts\.gstatic\.com/i);
+
+  // Hero collage images load eagerly.
+  const heroCollageMatch = homeHtml.match(
+    /<div class="hero-collage">([\s\S]*?)<\/div>/,
+  );
+  assert.ok(heroCollageMatch, "Expected hero collage markup on homepage");
+  const heroImgs = [...heroCollageMatch[1].matchAll(/<img\b[^>]*>/g)];
+  assert.equal(heroImgs.length, 4, "Expected 4 hero collage <img> tags");
+  for (const [imgTag] of heroImgs) {
+    assert.match(
+      imgTag,
+      /loading="eager"/,
+      `Expected eager loading on hero image: ${imgTag}`,
+    );
+  }
+
   // Breadcrumbs on a level-2 subsection.
   const leafHtml = await build.readHtml(
     "gliders/1937-schweizer-sgu-1-7-the-cruller/index.html",
@@ -650,6 +669,17 @@ test("repository draft site builds cleanly with imported timeline, year rail, he
   assert.ok(
     optimizedAssets.length > 0,
     "Expected optimized WebP/AVIF assets under dist/_astro/",
+  );
+  const fontAssets = distFiles.filter(
+    (f) => f.startsWith("_astro/") && /\.(woff2?|ttf|otf)$/i.test(f),
+  );
+  assert.ok(
+    fontAssets.some((f) => /oswald/i.test(f)),
+    "Expected bundled Oswald font assets under dist/_astro/",
+  );
+  assert.ok(
+    fontAssets.some((f) => /source-serif/i.test(f)),
+    "Expected bundled Source Serif 4 font assets under dist/_astro/",
   );
 });
 

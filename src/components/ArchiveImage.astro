@@ -7,9 +7,10 @@ interface Props {
   src: string;
   alt: string;
   class?: string;
+  loading?: "lazy" | "eager";
 }
 
-const { src, alt, class: className } = Astro.props;
+const { src, alt, class: className, loading = "lazy" } = Astro.props;
 
 const uploadModules = import.meta.glob<{ default: ImageMetadata }>(
   "/src/assets/uploads/**/*.{jpg,jpeg,png,webp,gif,JPG,JPEG,PNG,WEBP,GIF}",
@@ -48,7 +49,7 @@ if (!remote) {
   <img
     src={src}
     alt={alt}
-    loading="lazy"
+    loading={loading}
     decoding="async"
     {...(className ? { class: className } : {})}
   />
@@ -59,7 +60,7 @@ if (!remote) {
     widths={widths}
     sizes="(max-width: 720px) 100vw, 960px"
     alt={alt}
-    loading="lazy"
+    loading={loading}
     decoding="async"
     {...(className ? { class: className } : {})}
   />

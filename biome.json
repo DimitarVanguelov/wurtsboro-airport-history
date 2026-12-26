@@ -12,7 +12,10 @@
       "!**/src/assets/uploads",
       "!**/.astro",
       "!**/.agents",
+      "!**/.tmp",
       "!**/dist",
+      "!**/playwright-report",
+      "!**/test-results",
       "!**/bun.lock"
     ]
   },

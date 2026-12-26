@@ -108,7 +108,7 @@ const heroPhotos = [
         <div class="hero-collage">
           {heroPhotos.map((photo) => (
             <figure class={`collage-card collage-${photo.slot}`}>
-              <ArchiveImage src={photo.src} alt={photo.alt} />
+              <ArchiveImage src={photo.src} alt={photo.alt} loading="eager" />
               <figcaption>{photo.caption}</figcaption>
             </figure>
           ))}
