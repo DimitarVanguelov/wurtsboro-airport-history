@@ -1,7 +1,6 @@
 ---
-title: "Wurtsboro Airport History"
+title: Wurtsboro Airport History
 ---
-
 The idea for creating this webpage was born from a desire to preserve the memories of those whose lives became intertwined with Wurtsboro Airport. This small rural NY airport, nestled in a beautiful valley, has welcomed generations of pilots—offering them the chance to experience unique flying conditions, appreciate the natural beauty of the land, and cultivate lifelong friendships.
 
 As it happened, the history of this place is known only to some. The facts, documents, photos, and names of those who shaped it were scattered, fragmented, and largely forgotten. The memories of the people who created this place—who made it a lively and vibrant community—are slowly fading into the past.
@@ -29,14 +28,14 @@ His tombstone in the oldest in Sullivan County and one of the oldest in New York
 
 ![Archival photograph from Wurtsboro Airport history](/uploads/timeline-01.jpg)
 
-### 1825–1898 D&H Canal
+### 1825–1898 D&amp;H Canal
 
 ![Historic Marker just north of Airport](/uploads/timeline-03.jpg)
 *Historic Marker just north of Airport*
 
 As a result of the War of 1812 Americans were faced with an energy shortage due to the blockade of shipments of soft (bituminous) coal from England. The D. and H. Canal was designed to be a transportation system between the coal fields of Pennsylvania and the ports of New York along the Hudson River. The coal passed over a gravity railroad hauling coal from the mines to the canal terminus at Honesdale, PA. From its opening in 1828 to its demise in 1898, the D. and H. Canal transported millions of tons of anthracite coal to the industrial and domestic furnaces of New York City, New England, and the river towns located along the Hudson River.
 
-The D&H project was first conceived by Maurice and William Wurts (the Village of Wurtsboro was named in their honor). The canal was 108 miles long (Honesdale, PA to Kingston, NY) and contained 108 locks, 22 aqueducts, 136 bridges, 22 reservoirs, 16 dams and 14 feeders.
+The D&amp;H project was first conceived by Maurice and William Wurts (the Village of Wurtsboro was named in their honor). The canal was 108 miles long (Honesdale, PA to Kingston, NY) and contained 108 locks, 22 aqueducts, 136 bridges, 22 reservoirs, 16 dams and 14 feeders.
 
 Part of the Canal runs along the east side of the Airport.
 
@@ -190,7 +189,7 @@ In these very difficult years of Great Depression, aviation business was slow. L
 ![Feb 20, 1933 Orange County Airways sold one of their Swallow TP aircraft to Fred Dobak.](/uploads/timeline-24.jpg)
 *Feb 20, 1933 Orange County Airways sold one of their Swallow TP aircraft to Fred Dobak.*
 
-Mr. Lee Helm, the owner of the field, was eager to restore the field’s heritage as a vibrant airfield. He encouraged individuals and the groups of gliding enthusiasts to use the fields. He was a real friend of gliding community, actively helping them with whatever was to be done on the day of flying, and often at the end of the day having them as gests in his kitchen.
+1. Lee Helm, the owner of the field, was eager to restore the field’s heritage as a vibrant airfield. He encouraged individuals and the groups of gliding enthusiasts to use the fields. He was a real friend of gliding community, actively helping them with whatever was to be done on the day of flying, and often at the end of the day having them as gests in his kitchen.
 
 ## Airhoppers Gliding Club of New York
 
@@ -263,7 +262,7 @@ Ford Model “A” was used as a winch platform.
 ![Very early Aerial photo of Wurtsboro Airport.](/uploads/timeline-34.jpg)
 *Very early Aerial photo of Wurtsboro Airport.*
 
-The traces of two grass runways are clearly visible in the center of the picture. Helm’s farm in the lower right and some small new office structure/ possibly airport office and the gas pump in lower center next to Old Road 209. You can also see the D&H Canal in the top, as well as still active lead Mine.
+The traces of two grass runways are clearly visible in the center of the picture. Helm’s farm in the lower right and some small new office structure/ possibly airport office and the gas pump in lower center next to Old Road 209. You can also see the D&amp;H Canal in the top, as well as still active lead Mine.
 
 ### 1934 Ellenville Site
 
@@ -328,7 +327,7 @@ Excellent weather allowed to make a great Memorial Day and Labor Day glider meet
 ![Airhoppers taking time for lunch.](/uploads/timeline-43.jpg)
 *Airhoppers taking time for lunch.*
 
-## The 1940s & War Years
+## The 1940s &amp; War Years
 
 ### 1940
 
@@ -428,7 +427,7 @@ Between 1945 and 1951 Harry Tridico of Phillipsport was running mechanical repai
 
 ### 1947
 
-Same group of pilots decided to move the operation to Stanford, FL.
+Steve and Ginny Bennis and Alexis Dawydoff decided to move the operation to Stanford, FL.
 
 Military surplus of airplanes and gliders, and the beautiful round the year weather, boded well for a new commercial enterprise. Unfortunately, it didn’t work financially as planned and the next year they returned to Wurtsboro.
 
@@ -445,9 +444,7 @@ Traditional Columbus Day meet brought participants from Airhoppers, Aero-Club Al
 
 Television station WABD Demount TV took motion picture of the contest, to be broadcast on October 25. Unfortunately, the TV footage did not survive to our times. Was thrown into the Hudson River upon WABD TV station run out of busines.
 
-Tom Brodesser is an airport operator. He’s a former Army instructor, able tow pilot
-
-He is very cooperative and a big help to the gliding clubs.
+Tom Brodesser is an airport operator. He’s a former Army instructor, able tow pilot   He is very cooperative and a big help to the gliding clubs.
 
 ### 1949
 
@@ -457,15 +454,11 @@ Soaring conditions were not quite up to those of last year, nerveless a number o
 
 ### 1950
 
-W. Lee Helm, owner, and builder of Wurtsboro Airport died Tuesday, February 21,1950.
-
-He is buried in Sylvan Cemetery, Wurtsboro.
+W. Lee Helm, owner, and builder of Wurtsboro Airport died Tuesday, February 21,1950  He is buried in Sylvan Cemetery, Wurtsboro.
 
 Most of Metropolitan Soaring Corp. equipment was severely damaged in November storm.
 
-Club members managed to repair only one Pratt-Read and that will be the only sailplane
-
-available for them in 1951.
+Club members managed to repair only one Pratt-Read and that will be the only sailplane available for them in 1951.
 
 ### 1951
 
@@ -478,8 +471,6 @@ Columbus Day soaring meet held on October 12-13 and 14 was a very successful one
 The two clubs in Wurtsboro are merging. Airhoppers Gliding and Soaring Club is uniting with Metropolitan Soaring Corp to create Metropolitan Airhoppers Soaring Association. MASA.
 
 At the same time, MASA is establishing its commercial branch under the name Sail Flights, Inc. For years it will be the only gliding organization in the East which operates commercially
-
-Sail Flights’ clubhouse.
 
 ### 1957
 
@@ -499,7 +490,7 @@ The business side of MASA has announced the order of Ka-7 two-place sailplane.
 
 Sail Flights, Inc. provides equipment, instruction, and tows for glider pilots. The sailplanes are provided at the following rates: Pratt-Read $6 per hour, 1-26 $8 per hour, 1-23 $10 per hour
 
-Tow to 3000 feet AGL $5 and $1 for each additional 1000 feet of altitude.
+Tow to 3000 feet AGL are $5 and $1 for each additional 1000 feet of altitude.
 
 ![Archival photograph from Wurtsboro Airport history](/uploads/timeline-52.jpg)
 
@@ -534,13 +525,13 @@ Alex Dawydoff, devoted Airhopper and enthusiastic Wurtsboro glider pilot, become
 
 ### 1965
 
+### flying season started on March 27th.
+
 ![Archival photograph](/uploads/timeline-55.jpg)
 
 Was probably the busiest year in Wurtsboro Airport history.
 
 Main 3500ft runway was paved.
-
-1965 flying season started on March 27th.
 
 First L-19 and two Schweizer 2-32 were added to the Wurtsboro fleet.
 
@@ -563,9 +554,7 @@ They provided glider and airplane rides, rentals, and instructions. Between powe
 
 ### 1977
 
-In place of Wurtsboro School of Aviation, George Barone is opening Wurtsboro Flight Service. They provide power and gliding lessons, rides in Waco and Cessna,
-
-Tows to private glider owners, hangars, and mechanical services.
+In place of Wurtsboro School of Aviation, George Barone is opening Wurtsboro Flight Service. They provide power and gliding lessons, rides in Waco and Cessna,tows to private glider owners, hangars, and mechanical services.
 
 Slowly the MASA activities and Sail Flight commercial role in Wurtsboro is diminishing, as it is being taken over by Wurtsboro Flight Service.
 
@@ -634,12 +623,9 @@ Wurtsboro is hosting Region 2N competition
 
 ### 2012
 
-Wurtsboro Airport hosted a Schweizer 1-26 Fun Meet the weekend of May 5 & 6. Despite the marginal soaring conditions, all the pilots had a great time both in the air and on the ground....
+Wurtsboro Airport hosted a Schweizer 1-26 Fun Meet the weekend of May 5 &amp; 6. Despite the marginal soaring conditions, all the pilots had a great time both in the air and on the ground....
 
 ![Archival photograph from Wurtsboro Airport history](/uploads/timeline-65.jpg)
-
-![In August music concert took place at Wurtsboro](/uploads/timeline-66.jpg)
-*In August music concert took place at Wurtsboro*
 
 Concert goers were treated to the nostalgic sounds of Air Supply and Jay Black – An American Tradition on Thursday, August 16th and KC and The Sunshine Band, Taylor Dayne and Martha Wash on Thursday, August 30th.
 
