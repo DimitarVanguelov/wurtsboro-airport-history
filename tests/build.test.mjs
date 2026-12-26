@@ -661,6 +661,8 @@ test("repository draft site builds cleanly with imported timeline, year rail, he
     /aria-current="page"[^>]*>1937 Schweizer SGU 1-7 &quot;The Cruller&quot;<\/span>|aria-current="page"[^>]*>1937 Schweizer SGU 1-7 "The Cruller"<\/span>/,
   );
   assert.doesNotMatch(leafHtml, /willsboro/i);
+  assert.doesNotMatch(leafHtml, /fonts\.googleapis\.com/i);
+  assert.doesNotMatch(leafHtml, /fonts\.gstatic\.com/i);
 
   const distFiles = await build.listDistFiles();
   const optimizedAssets = distFiles.filter(

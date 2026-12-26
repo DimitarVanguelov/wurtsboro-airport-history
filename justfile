@@ -29,7 +29,7 @@ test:
     bun run test
 
 e2e-install:
-    bunx playwright install chromium webkit firefox
+    bun run e2e:install
 
 test-ui: build
     bun run test:e2e

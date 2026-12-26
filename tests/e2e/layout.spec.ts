@@ -78,37 +78,87 @@ test.describe("Homepage sticky headers", () => {
     }
   });
 
-  test("timeline anchor link lands target heading cleanly below sticky chrome", async ({
+  test("timeline era and year anchor links land target headings cleanly below sticky chrome", async ({
     page,
   }) => {
     await page.goto("/", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
 
-    // Pick an era anchor link from the timeline rail
+    const waitForScrollSettle = async () => {
+      let lastY = await page.evaluate(() => window.scrollY);
+      await expect
+        .poll(
+          async () => {
+            await page.waitForTimeout(100);
+            const currentY = await page.evaluate(() => window.scrollY);
+            const settled = currentY === lastY;
+            lastY = currentY;
+            return settled;
+          },
+          { timeout: 5_000 },
+        )
+        .toBe(true);
+    };
+
+    // Era anchor link from timeline rail
     const eraLink = page.locator(".rail-era-link").nth(1);
-    const href = await eraLink.getAttribute("href");
-    expect(href).toBeTruthy();
-    const targetId = (href ?? "").replace(/^#/, "");
+    const eraHref = await eraLink.getAttribute("href");
+    expect(eraHref).toBeTruthy();
+    const eraId = (eraHref ?? "").replace(/^#/, "");
 
     await eraLink.click();
-    await page.waitForTimeout(600);
+    await waitForScrollSettle();
 
-    const check = await page.evaluate((id) => {
+    const eraCheck = await page.evaluate((id) => {
       const header = document.querySelector(".site-header");
       const target = document.getElementById(id);
       if (!header || !target) return null;
-      const headerRect = header.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
       return {
-        headerBottom: headerRect.bottom,
-        targetTop: targetRect.top,
-        clearance: targetRect.top - headerRect.bottom,
+        clearance:
+          target.getBoundingClientRect().top -
+          header.getBoundingClientRect().bottom,
       };
-    }, targetId);
+    }, eraId);
 
-    expect(check).not.toBeNull();
-    // Target heading must not be tucked behind the sticky top navigation bar
-    expect(check?.clearance).toBeGreaterThanOrEqual(-2);
+    expect(eraCheck).not.toBeNull();
+    expect(eraCheck?.clearance).toBeGreaterThanOrEqual(-2);
+
+    // Year anchor link (visible on desktop >= 960px) must clear both header and sticky era h2
+    const viewportWidth = page.viewportSize()?.width ?? 0;
+    if (viewportWidth >= 960) {
+      const yearLink = page
+        .locator(".timeline-era")
+        .first()
+        .locator("h3")
+        .nth(1);
+      const yearId = await yearLink.getAttribute("id");
+      if (yearId) {
+        const railYear = page.locator(`.rail-years a[href="#${yearId}"]`);
+        if ((await railYear.count()) > 0) {
+          await railYear.click();
+          await waitForScrollSettle();
+
+          const yearCheck = await page.evaluate((id) => {
+            const header = document.querySelector(".site-header");
+            const target = document.getElementById(id);
+            const eraHeading = target
+              ?.closest(".timeline-era")
+              ?.querySelector("h2");
+            if (!header || !target || !eraHeading) return null;
+            const stickyBottom = Math.max(
+              header.getBoundingClientRect().bottom,
+              eraHeading.getBoundingClientRect().bottom,
+            );
+            return {
+              clearance: target.getBoundingClientRect().top - stickyBottom,
+            };
+          }, yearId);
+
+          expect(yearCheck).not.toBeNull();
+          expect(yearCheck?.clearance).toBeGreaterThanOrEqual(-2);
+        }
+      }
+    }
   });
 });
 
@@ -147,6 +197,8 @@ test.describe("Homepage hero collage", () => {
       const heroRect = hero.getBoundingClientRect();
 
       return {
+        heroTop: heroRect.top,
+        heroBottom: heroRect.bottom,
         heroRight: heroRect.right,
         heroLeft: heroRect.left,
         collageRect: {
@@ -230,6 +282,10 @@ test.describe("Homepage hero collage", () => {
       for (const card of cards) {
         expect(card.left).toBeGreaterThanOrEqual((geometry?.heroLeft ?? 0) - 2);
         expect(card.right).toBeLessThanOrEqual((geometry?.heroRight ?? 0) + 2);
+        expect(card.top).toBeGreaterThanOrEqual((geometry?.heroTop ?? 0) - 2);
+        expect(card.bottom).toBeLessThanOrEqual(
+          (geometry?.heroBottom ?? 0) + 2,
+        );
         expect(card.imgRatio).toBeGreaterThan(1.1);
       }
     }
@@ -261,7 +317,7 @@ test.describe("Fonts and page health", () => {
 
       expect(externalFontRequests).toEqual([]);
 
-      const health = await page.evaluate(() => {
+      const health = await page.evaluate(async () => {
         const loadedFamilies = new Set(
           Array.from(document.fonts)
             .filter((f) => f.status === "loaded")
@@ -271,9 +327,8 @@ test.describe("Fonts and page health", () => {
         const header = document.querySelector(".site-header");
         const headerRect = header?.getBoundingClientRect();
 
-        // Scroll each image briefly into view check only for above-the-fold or already loaded images
         const visibleImages = Array.from(
-          document.querySelectorAll("img"),
+          document.querySelectorAll<HTMLImageElement>("img"),
         ).filter((img) => {
           const rect = img.getBoundingClientRect();
           return (
@@ -283,6 +338,17 @@ test.describe("Fonts and page health", () => {
             rect.bottom > 0
           );
         });
+
+        await Promise.all(
+          visibleImages.map((img) =>
+            img.complete
+              ? Promise.resolve()
+              : new Promise((resolve) => {
+                  img.addEventListener("load", resolve, { once: true });
+                  img.addEventListener("error", resolve, { once: true });
+                }),
+          ),
+        );
 
         return {
           loadedFamilies: Array.from(loadedFamilies),

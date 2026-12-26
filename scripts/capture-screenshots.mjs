@@ -185,7 +185,13 @@ async function main() {
     for (const browser of Object.values(browsers)) {
       await browser?.close();
     }
-    server.kill("SIGTERM");
+    if (server.exitCode === null) {
+      await new Promise((resolve) => {
+        server.once("exit", resolve);
+        server.kill("SIGTERM");
+        setTimeout(resolve, 2_000).unref();
+      });
+    }
   }
 }
 
